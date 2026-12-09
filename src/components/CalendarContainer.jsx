@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/theme.css";
 import GroupSelector from "./GroupSelector";
 import CalendarExportModal from "./CalendarExportModal";
+import FreeRoomsModal from "./FreeRoomsModal";
 import UpdateNotifier from "./UpdateNotifier";
 import {
   fetchTimeTable,
@@ -52,6 +53,7 @@ const CalendarContainer = () => {
   const [selectionMode, setSelectionMode] = useState("groups");
   const [eventSearchQuery, setEventSearchQuery] = useState("");
   const [isCalendarExportOpen, setIsCalendarExportOpen] = useState(false);
+  const [isFreeRoomsOpen, setIsFreeRoomsOpen] = useState(false);
   const [isErrorDismissed, setIsErrorDismissed] = useState(false);
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem("better-zeus-theme");
@@ -265,6 +267,11 @@ const CalendarContainer = () => {
     setEventSearchQuery("");
   };
 
+  const handleOpenFreeRoomSchedule = (roomName) => {
+    setIsFreeRoomsOpen(false);
+    handleOpenRoomSchedule(roomName);
+  };
+
   const allCombinedEvents = React.useMemo(() => {
     return [...events, ...customEvents];
   }, [events, customEvents]);
@@ -413,6 +420,7 @@ const CalendarContainer = () => {
           selectedTeachers={selectedTeachers}
           onTeachersChange={setSelectedTeachers}
           onSelectionModeChange={handleSelectionModeChange}
+          onOpenFreeRooms={() => setIsFreeRoomsOpen(true)}
         />
       </aside>
 
@@ -435,6 +443,7 @@ const CalendarContainer = () => {
             onCreateEvent={handleCreateCustomEvent}
             onDeleteEvent={handleDeleteCustomEvent}
             onOpenRoomSchedule={handleOpenRoomSchedule}
+            onOpenFreeRooms={() => setIsFreeRoomsOpen(true)}
             onOpenCreateModal={handleOpenCreateModal}
             createModalState={createModalState}
             onCloseCreateModal={handleCloseCreateModal}
@@ -457,6 +466,7 @@ const CalendarContainer = () => {
             onCreateEvent={handleCreateCustomEvent}
             onDeleteEvent={handleDeleteCustomEvent}
             onOpenRoomSchedule={handleOpenRoomSchedule}
+            onOpenFreeRooms={() => setIsFreeRoomsOpen(true)}
             onOpenCreateModal={handleOpenCreateModal}
             createModalState={createModalState}
             onCloseCreateModal={handleCloseCreateModal}
@@ -479,6 +489,7 @@ const CalendarContainer = () => {
             onCreateEvent={handleCreateCustomEvent}
             onDeleteEvent={handleDeleteCustomEvent}
             onOpenRoomSchedule={handleOpenRoomSchedule}
+            onOpenFreeRooms={() => setIsFreeRoomsOpen(true)}
             onOpenCreateModal={handleOpenCreateModal}
             createModalState={createModalState}
             onCloseCreateModal={handleCloseCreateModal}
@@ -517,6 +528,14 @@ const CalendarContainer = () => {
         <CalendarExportModal
           selectedGroups={selectedGroupsForExport}
           onClose={() => setIsCalendarExportOpen(false)}
+        />
+      )}
+      {isFreeRoomsOpen && (
+        <FreeRoomsModal
+          rootGroupId={rootGroup?.id}
+          userGroupIds={enabledGroups}
+          onClose={() => setIsFreeRoomsOpen(false)}
+          onOpenRoomSchedule={handleOpenFreeRoomSchedule}
         />
       )}
       <UpdateNotifier theme={theme} />

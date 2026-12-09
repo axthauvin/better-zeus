@@ -46,6 +46,7 @@ const WeekView = ({
   onCreateEvent,
   onDeleteEvent,
   onOpenRoomSchedule,
+  onOpenFreeRooms,
   onOpenCreateModal,
   createModalState,
   onCloseCreateModal,
@@ -158,6 +159,7 @@ const WeekView = ({
       onCreateEvent={onCreateEvent}
       onDeleteEvent={onDeleteEvent}
       onOpenRoomSchedule={onOpenRoomSchedule}
+      onOpenFreeRooms={onOpenFreeRooms}
       onOpenCreateModal={onOpenCreateModal}
       createModalState={createModalState}
       onCloseCreateModal={onCloseCreateModal}

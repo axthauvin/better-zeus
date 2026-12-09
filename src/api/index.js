@@ -192,6 +192,36 @@ export async function fetchReservationDetails(reservationId) {
   }
 }
 
+async function fetchZeusJson(path) {
+  const authToken = getAuth();
+  const response = await fetch(`https://zeus.ionis-it.com${path}`, {
+    headers: {
+      Authorization: `Bearer ${authToken}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Every room known to Zeus: { id, name, capacity, idRoomType, idLocation,
+ * isVisible }.
+ */
+export function fetchRooms() {
+  return fetchZeusJson("/api/room");
+}
+
+/**
+ * Campus / building tree: { id, idParent, name, path } ("kb.voltaire"…).
+ */
+export function fetchLocations() {
+  return fetchZeusJson("/api/location");
+}
+
 export async function fetchCalendarExportToken() {
   const login = getZeusLoginFromAuth();
 

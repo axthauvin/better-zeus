@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   Ellipsis,
   ChartPie,
+  DoorOpen,
   CalendarPlus,
   Download,
   FileDown,
@@ -25,6 +26,7 @@ const AppMenu = ({
   exportEvents = [],
   onOpenCalendarExport = () => {},
   onOpenPresence = () => {},
+  onOpenFreeRooms,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
@@ -165,6 +167,18 @@ const AppMenu = ({
             <span className="bz-menu-label">Suivi de présence…</span>
             <span className="bz-menu-shortcut">P</span>
           </button>
+          {onOpenFreeRooms && (
+            <button
+              type="button"
+              role="menuitem"
+              className="bz-menu-item"
+              onClick={run(onOpenFreeRooms)}
+            >
+              <DoorOpen size={16} strokeWidth={1.75} />
+              <span className="bz-menu-label">Trouver une salle libre…</span>
+              <span className="bz-menu-shortcut">F</span>
+            </button>
+          )}
 
           <div className="bz-menu-separator" />
           <div className="bz-menu-heading">Calendrier</div>
@@ -257,6 +271,7 @@ const AppMenu = ({
             <span><kbd>N</kbd> Événement</span>
             <span><kbd>D</kbd> Apparence</span>
             <span><kbd>P</kbd> Présence</span>
+            <span><kbd>F</kbd> Salle libre</span>
             <span><kbd>/</kbd> Rechercher</span>
           </div>
         </div>

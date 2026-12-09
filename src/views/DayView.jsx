@@ -42,6 +42,7 @@ const DayView = ({
   onCreateEvent,
   onDeleteEvent,
   onOpenRoomSchedule,
+  onOpenFreeRooms,
   onOpenCreateModal,
   createModalState,
   onCloseCreateModal,
@@ -146,6 +147,7 @@ const DayView = ({
       onCreateEvent={onCreateEvent}
       onDeleteEvent={onDeleteEvent}
       onOpenRoomSchedule={onOpenRoomSchedule}
+      onOpenFreeRooms={onOpenFreeRooms}
       onOpenCreateModal={onOpenCreateModal}
       createModalState={createModalState}
       onCloseCreateModal={onCloseCreateModal}

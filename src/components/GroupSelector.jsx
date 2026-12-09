@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { getUserGroups } from "../api";
 import "./GroupSelector.css";
-import { Search, Plus, Check, X } from "lucide-react";
+import { Search, Plus, Check, X, DoorOpen } from "lucide-react";
 import BrandMark from "./BrandMark";
 
 const MODES = [
@@ -29,6 +29,7 @@ const GroupSelector = ({
   selectedTeachers = [],
   onTeachersChange = () => {},
   onSelectionModeChange = () => {},
+  onOpenFreeRooms,
 }) => {
   const [allGroups, setAllGroups] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -263,6 +264,17 @@ const GroupSelector = ({
             </button>
           ))}
         </div>
+
+        {onOpenFreeRooms && (
+          <button
+            type="button"
+            className="bz-button bz-button-secondary sidebar-free-rooms"
+            onClick={onOpenFreeRooms}
+          >
+            <DoorOpen size={15} strokeWidth={2} />
+            Trouver une salle libre
+          </button>
+        )}
 
         <label className="bz-search sidebar-search">
           <Search size={14} strokeWidth={2} />

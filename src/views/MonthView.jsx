@@ -35,6 +35,7 @@ const MonthView = ({
   onCreateEvent,
   onDeleteEvent,
   onOpenRoomSchedule,
+  onOpenFreeRooms,
   onOpenCreateModal,
   createModalState,
   onCloseCreateModal,
@@ -148,6 +149,7 @@ const MonthView = ({
       onCreateEvent={onCreateEvent}
       onDeleteEvent={onDeleteEvent}
       onOpenRoomSchedule={onOpenRoomSchedule}
+      onOpenFreeRooms={onOpenFreeRooms}
       onOpenCreateModal={onOpenCreateModal}
       createModalState={createModalState}
       onCloseCreateModal={onCloseCreateModal}

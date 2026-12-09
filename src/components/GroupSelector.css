@@ -59,6 +59,13 @@
   font-size: 12px;
 }
 
+.sidebar-free-rooms {
+  width: 100%;
+  height: 30px;
+  gap: 7px;
+  font-size: 13px;
+}
+
 .sidebar-search {
   background: var(--bz-fill);
 }

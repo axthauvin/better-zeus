@@ -10,6 +10,7 @@ import {
   X,
   Sun,
   Moon,
+  DoorOpen,
 } from "lucide-react";
 import { MyDayPicker } from "../components/DayPicker";
 import EventModal from "../components/EventModal";
@@ -65,6 +66,7 @@ const BaseCalendarLayout = ({
   onCreateEvent,
   onDeleteEvent,
   onOpenRoomSchedule,
+  onOpenFreeRooms,
   onOpenCreateModal,
   createModalState,
   onCloseCreateModal,
@@ -94,6 +96,7 @@ const BaseCalendarLayout = ({
     openCreateModal,
     onToggleTheme,
     openPresence: () => setIsPresenceOpen(true),
+    onOpenFreeRooms,
   };
 
   React.useEffect(() => {
@@ -115,6 +118,8 @@ const BaseCalendarLayout = ({
       else if (key === "n") handlers.openCreateModal?.();
       else if (key === "d") handlers.onToggleTheme?.();
       else if (key === "p") handlers.openPresence?.();
+      else if (key === "f" && handlers.onOpenFreeRooms)
+        handlers.onOpenFreeRooms();
       else if (e.key === "/") searchInputRef.current?.focus();
       else return;
 
@@ -262,6 +267,17 @@ const BaseCalendarLayout = ({
         </div>
 
         <div className="toolbar-actions">
+          {onOpenFreeRooms && (
+            <button
+              type="button"
+              className="bz-icon-button"
+              onClick={onOpenFreeRooms}
+              aria-label="Trouver une salle libre"
+              title="Trouver une salle libre (F)"
+            >
+              <DoorOpen size={18} strokeWidth={1.75} />
+            </button>
+          )}
           <button
             type="button"
             className="bz-icon-button"
@@ -294,6 +310,7 @@ const BaseCalendarLayout = ({
             exportEvents={exportEvents}
             onOpenCalendarExport={onOpenCalendarExport}
             onOpenPresence={() => setIsPresenceOpen(true)}
+            onOpenFreeRooms={onOpenFreeRooms}
           />
         </div>
       </header>
